@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Projets IA Appliquée — Tati Nova</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Epilogue:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #1A1714;
+  --cream: #F7F3EE;
+  --warm: #EDE7DC;
+  --terracotta: #B85C38;
+  --sage: #6B8F71;
+  --gold: #C4943A;
+  --muted: #8C8075;
+  --border: rgba(26,23,20,0.10);
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--cream);color:var(--ink);font-family:'Epilogue',sans-serif;font-weight:300;overflow-x:hidden;}
+
+/* NAV */
+nav{display:flex;justify-content:space-between;align-items:center;padding:1.4rem 3rem;border-bottom:1px solid var(--border);position:sticky;top:0;background:rgba(247,243,238,0.95);backdrop-filter:blur(12px);z-index:100;}
+.nav-logo{font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:400;letter-spacing:0.05em;color:var(--ink);text-decoration:none;}
+.nav-back{font-size:0.72rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);text-decoration:none;transition:color 0.2s;}
+.nav-back:hover{color:var(--terracotta);}
+
+/* HERO */
+.hero{padding:6rem 3rem 4rem;max-width:860px;margin:0 auto;}
+.eyebrow{font-size:0.68rem;letter-spacing:0.22em;text-transform:uppercase;color:var(--terracotta);margin-bottom:1.4rem;}
+.hero h1{font-family:'Cormorant Garamond',serif;font-size:clamp(2.6rem,6vw,4.8rem);font-weight:300;line-height:1.1;letter-spacing:-0.02em;margin-bottom:2rem;}
+.hero h1 em{font-style:italic;color:var(--terracotta);}
+.hero-desc{max-width:540px;font-size:0.95rem;line-height:1.8;color:var(--muted);border-left:2px solid var(--terracotta);padding-left:1.4rem;margin-bottom:3rem;}
+.stats{display:flex;gap:3rem;flex-wrap:wrap;}
+.stat-num{font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:300;line-height:1;}
+.stat-label{font-size:0.65rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);margin-top:0.3rem;}
+
+/* PROJECTS */
+.projects{padding:4rem 3rem;max-width:1080px;margin:0 auto;display:flex;flex-direction:column;gap:5rem;}
+.project{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start;opacity:0;transform:translateY(28px);transition:opacity 0.7s ease,transform 0.7s ease;}
+.project.visible{opacity:1;transform:none;}
+.project.reverse .info{order:2;}.project.reverse .visual{order:1;}
+
+.proj-num{font-size:0.72rem;color:var(--terracotta);letter-spacing:0.12em;margin-bottom:0.8rem;}
+.info h2{font-family:'Cormorant Garamond',serif;font-size:clamp(1.7rem,2.8vw,2.3rem);font-weight:400;line-height:1.2;margin-bottom:0.7rem;}
+.proj-tagline{font-size:0.72rem;color:var(--terracotta);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:1.1rem;}
+.proj-desc{font-size:0.9rem;line-height:1.8;color:#5A5450;margin-bottom:1.6rem;}
+.tags{display:flex;flex-wrap:wrap;gap:0.45rem;margin-bottom:1.6rem;}
+.tag{font-size:0.65rem;letter-spacing:0.08em;text-transform:uppercase;padding:0.28rem 0.75rem;border:1px solid var(--border);border-radius:2rem;color:var(--muted);}
+.tag.t{border-color:var(--terracotta);color:var(--terracotta);}
+.tag.s{border-color:var(--sage);color:var(--sage);}
+.tag.g{border-color:var(--gold);color:var(--gold);}
+
+.method-box{background:var(--warm);border-radius:10px;padding:1.1rem 1.3rem;}
+.method-title{font-size:0.62rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--muted);margin-bottom:0.6rem;}
+.method-box ul{list-style:none;display:flex;flex-direction:column;gap:0.38rem;}
+.method-box li{font-size:0.8rem;line-height:1.55;color:var(--ink);display:flex;gap:0.5rem;}
+.method-box li::before{content:'→';color:var(--terracotta);flex-shrink:0;font-size:0.72rem;margin-top:0.1rem;}
+
+/* VISUAL — MENU */
+.card-white{background:#fff;border-radius:14px;padding:1.4rem;box-shadow:0 4px 36px rgba(26,23,20,0.07),0 1px 3px rgba(26,23,20,0.04);border:1px solid var(--border);}
+.card-dark{background:#0F1117;border-radius:14px;padding:1.4rem;box-shadow:0 4px 36px rgba(0,0,0,0.18);color:#fff;}
+
+.card-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;padding-bottom:0.9rem;border-bottom:1px solid var(--border);}
+.card-row-dark{display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;}
+.card-title{font-family:'Cormorant Garamond',serif;font-size:1.05rem;font-weight:400;}
+.pill{font-size:0.62rem;padding:0.22rem 0.65rem;border-radius:2rem;background:#FFF0E8;color:var(--terracotta);letter-spacing:0.07em;text-transform:uppercase;}
+.pill-dark{font-size:0.62rem;padding:0.22rem 0.65rem;border-radius:2rem;background:rgba(107,143,113,0.2);color:#8FD4A0;letter-spacing:0.07em;text-transform:uppercase;}
+
+.profile-bar{background:var(--warm);border-radius:7px;padding:0.6rem 0.9rem;margin-bottom:0.9rem;font-size:0.72rem;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:0.3rem;}
+.profile-bar b{color:var(--ink);font-weight:500;}
+
+.day-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:0.3rem;margin-bottom:0.9rem;}
+.day-col{text-align:center;}
+.day-lbl{font-size:0.5rem;letter-spacing:0.07em;text-transform:uppercase;color:var(--muted);margin-bottom:0.3rem;}
+.meals{display:flex;flex-direction:column;gap:0.18rem;}
+.m{height:26px;border-radius:4px;font-size:0.48rem;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:500;letter-spacing:0.05em;}
+.mp{background:var(--gold);opacity:0.85;}
+.md{background:var(--terracotta);opacity:0.85;}
+.ms{background:var(--sage);opacity:0.85;}
+
+.macro-row{display:grid;grid-template-columns:repeat(3,1fr);gap:0.45rem;}
+.macro-box{background:var(--warm);border-radius:7px;padding:0.55rem;text-align:center;}
+.macro-val{font-family:'Cormorant Garamond',serif;font-size:1.25rem;font-weight:300;color:var(--terracotta);}
+.macro-lbl{font-size:0.52rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);}
+
+/* VISUAL — CYCLE */
+.wheel-wrap{display:flex;justify-content:center;margin:0.8rem 0;}
+.wheel{width:110px;height:110px;border-radius:50%;background:conic-gradient(#E8A598 0deg 90deg,#A8C5A0 90deg 180deg,#C4943A 180deg 270deg,#8B9DC3 270deg 360deg);display:flex;align-items:center;justify-content:center;}
+.wheel-inner{width:66px;height:66px;border-radius:50%;background:#0F1117;display:flex;flex-direction:column;align-items:center;justify-content:center;}
+.w-num{font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:300;line-height:1;}
+.w-lbl{font-size:0.48rem;letter-spacing:0.1em;text-transform:uppercase;color:rgba(255,255,255,0.35);}
+.legend{display:grid;grid-template-columns:1fr 1fr;gap:0.35rem;margin:0.7rem 0;}
+.leg-item{display:flex;align-items:center;gap:0.4rem;font-size:0.63rem;color:rgba(255,255,255,0.55);}
+.leg-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;}
+.log-row{display:flex;align-items:center;gap:0.65rem;padding:0.45rem 0;border-top:1px solid rgba(255,255,255,0.07);font-size:0.7rem;}
+.log-icon{font-size:0.85rem;}
+.log-lbl{color:rgba(255,255,255,0.65);flex:1;}
+.log-val{font-size:0.62rem;padding:0.13rem 0.5rem;border-radius:2rem;background:rgba(255,255,255,0.07);color:rgba(255,255,255,0.45);}
+
+/* VISUAL — MAP */
+.map-topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:0.9rem;padding-bottom:0.8rem;border-bottom:1px solid var(--border);}
+.map-title{font-family:'Cormorant Garamond',serif;font-size:1rem;font-weight:400;}
+.map-chip{font-size:0.62rem;background:var(--warm);border-radius:2rem;padding:0.22rem 0.65rem;color:var(--muted);}
+.map-area{height:148px;background:#E8EFF0;border-radius:8px;position:relative;overflow:hidden;margin-bottom:0.9rem;}
+.map-area::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 28px,rgba(255,255,255,0.35) 28px,rgba(255,255,255,0.35) 29px),repeating-linear-gradient(90deg,transparent,transparent 38px,rgba(255,255,255,0.35) 38px,rgba(255,255,255,0.35) 39px);}
+.st{position:absolute;background:#fff;}
+.st.h1{top:50%;left:0;right:0;height:7px;transform:translateY(-50%);}
+.st.h2{top:24%;left:0;right:0;height:3px;opacity:0.65;}
+.st.h3{top:76%;left:0;right:0;height:3px;opacity:0.65;}
+.st.v1{left:34%;top:0;bottom:0;width:5px;}
+.st.v2{left:64%;top:0;bottom:0;width:3px;opacity:0.65;}
+.pin{position:absolute;width:20px;height:20px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(0,0,0,0.2);}
+.pin::after{content:attr(data-n);transform:rotate(45deg);font-size:0.55rem;font-weight:600;color:#fff;}
+.pin.a{background:var(--terracotta);top:32%;left:26%;}
+.pin.b{background:var(--sage);top:53%;left:48%;}
+.pin.c{background:var(--gold);top:26%;left:58%;}
+.pin.d{background:#8B9DC3;top:58%;left:70%;}
+.pin.e{background:#C48FA0;top:40%;left:36%;}
+
+.sc-row{display:flex;align-items:center;gap:0.75rem;padding:0.45rem 0;border-bottom:1px solid var(--border);}
+.sc-row:last-child{border-bottom:none;}
+.sc-dot{width:9px;height:9px;border-radius:50%;flex-shrink:0;}
+.sc-name{font-size:0.75rem;color:var(--ink);flex:1;font-weight:400;}
+.bar-wrap{width:65px;height:3px;background:var(--warm);border-radius:2px;overflow:hidden;}
+.bar{height:100%;border-radius:2px;}
+.sc-pct{font-size:0.65rem;color:var(--muted);width:30px;text-align:right;}
+
+/* METHODOLOGY */
+.methodology{padding:4rem 3rem 2rem;max-width:860px;margin:0 auto;border-top:1px solid var(--border);}
+.meth-intro{font-family:'Cormorant Garamond',serif;font-size:clamp(1.5rem,3vw,2.1rem);font-weight:300;line-height:1.4;margin-bottom:2.5rem;}
+.meth-intro em{font-style:italic;color:var(--terracotta);}
+.meth-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;margin-bottom:3rem;}
+.meth-card{padding:1.3rem;background:#fff;border-radius:10px;border:1px solid var(--border);}
+.meth-icon{font-size:1.3rem;margin-bottom:0.7rem;}
+.meth-card h3{font-family:'Cormorant Garamond',serif;font-size:1.05rem;font-weight:400;margin-bottom:0.45rem;}
+.meth-card p{font-size:0.8rem;line-height:1.65;color:var(--muted);}
+
+/* FOOTER */
+footer{padding:2.5rem 3rem;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;max-width:1080px;margin:0 auto;}
+.foot-sig{font-family:'Cormorant Garamond',serif;font-size:1.15rem;font-weight:300;font-style:italic;}
+.foot-links{display:flex;gap:1.8rem;}
+.foot-links a{font-size:0.68rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);text-decoration:none;transition:color 0.2s;}
+.foot-links a:hover{color:var(--terracotta);}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px);}to{opacity:1;transform:none;}}
+.hero .eyebrow{animation:fadeUp 0.6s 0.1s both;}
+.hero h1{animation:fadeUp 0.7s 0.2s both;}
+.hero-desc{animation:fadeUp 0.7s 0.32s both;}
+.stats{animation:fadeUp 0.7s 0.44s both;}
+
+@media(max-width:720px){
+  nav{padding:1.1rem 1.4rem;}
+  .hero{padding:3.5rem 1.4rem 3rem;}
+  .projects{padding:2.5rem 1.4rem;gap:3.5rem;}
+  .project{grid-template-columns:1fr;gap:1.8rem;}
+  .project.reverse .info,.project.reverse .visual{order:unset;}
+  .methodology{padding:2.5rem 1.4rem 1rem;}
+  .meth-grid{grid-template-columns:1fr;}
+  footer{flex-direction:column;gap:1.2rem;padding:2rem 1.4rem;text-align:center;}
+  .foot-links{justify-content:center;}
+  .stats{gap:1.8rem;}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-logo">Tati Nova</a>
+  <a href="index.html" class="nav-back">← Retour au portfolio</a>
+</nav>
+
+<div class="hero">
+  <div class="eyebrow">Intelligence Artificielle Appliquée</div>
+  <h1>Créer des <em>solutions réelles</em><br>avec l'IA — sans coder</h1>
+  <p class="hero-desc">Ces projets illustrent une approche rare : utiliser l'IA comme partenaire de création pour produire des outils fonctionnels, personnalisés et immédiatement utiles — en quelques heures, pas en semaines.</p>
+  <div class="stats">
+    <div><div class="stat-num">3</div><div class="stat-label">Projets créés</div></div>
+    <div><div class="stat-num">&lt;24h</div><div class="stat-label">Par projet</div></div>
+    <div><div class="stat-num">0</div><div class="stat-label">Lignes de code</div></div>
+    <div><div class="stat-num">4</div><div class="stat-label">Langues</div></div>
+  </div>
+</div>
+
+<div class="projects">
+
+  <!-- PROJET 1 — MENU -->
+  <div class="project" data-obs>
+    <div class="info">
+      <div class="proj-num">Projet 01</div>
+      <h2>Plan Nutritionnel Personnalisé · IA</h2>
+      <div class="proj-tagline">Bien-être · Nutrition · Périménopause</div>
+      <p class="proj-desc">Application d'un protocole nutritionnel haute-protéine pour une femme de 45+ active, intégrant les contraintes hormonales, les préférences alimentaires et les objectifs de performance physique. Menu 7 jours généré, ajusté et rendu actionnable en une session de travail.</p>
+      <div class="tags">
+        <span class="tag t">Prompt Engineering</span>
+        <span class="tag s">Nutrition holistique</span>
+        <span class="tag g">Personalisation</span>
+        <span class="tag">Claude AI</span>
+        <span class="tag">Bien-être féminin</span>
+      </div>
+      <div class="method-box">
+        <div class="method-title">Méthodologie IA</div>
+        <ul>
+          <li>Contextualisation du profil complet (âge, objectifs, contraintes, ingrédients)</li>
+          <li>Génération itérative avec validation nutritionnelle à chaque étape</li>
+          <li>Ajustement des macros : 100–130g protéines/jour, budget maîtrisé</li>
+          <li>Export en interface interactive avec portions ajustables</li>
+        </ul>
+      </div>
+    </div>
+    <div class="visual">
+      <div class="card-white">
+        <div class="card-row">
+          <div class="card-title">Plan Semaine · Mai</div>
+          <div class="pill">Haute protéine</div>
+        </div>
+        <div class="profile-bar">
+          <span>Profil : <b>Femme 45+ active · Force 4×/sem</b></span>
+          <span>Objectif : <b>100–130g prot./j</b></span>
+        </div>
+        <div class="day-grid">
+          <div class="day-col"><div class="day-lbl">Lun</div><div class="meals"><div class="m mp">P</div><div class="m md">D</div><div class="m ms">S</div></div></div>
+          <div class="day-col"><div class="day-lbl">Mar</div><div class="meals"><div class="m mp">P</div><div class="m md">D</div><div class="m ms">S</div></div></div>
+          <div class="day-col"><div class="day-lbl">Mer</div><div class="meals"><div class="m mp">P</div><div class="m md">D</div><div class="m ms">S</div></div></div>
+          <div class="day-col"><div class="day-lbl">Jeu</div><div class="meals"><div class="m mp">P</div><div class="m md">D</div><div class="m ms">S</div></div></div>
+          <div class="day-col"><div class="day-lbl">Ven</div><div class="meals"><div class="m mp">P</div><div class="m md">D</div><div class="m ms">S</div></div></div>
+          <div class="day-col"><div class="day-lbl">Sam</div><div class="meals"><div class="m mp">P</div><div class="m md">D</div><div class="m ms">S</div></div></div>
+          <div class="day-col"><div class="day-lbl">Dim</div><div class="meals"><div class="m mp">P</div><div class="m md">D</div><div class="m ms">S</div></div></div>
+        </div>
+        <div class="macro-row">
+          <div class="macro-box"><div class="macro-val">118g</div><div class="macro-lbl">Protéines moy.</div></div>
+          <div class="macro-box"><div class="macro-val">1 850</div><div class="macro-lbl">Kcal / jour</div></div>
+          <div class="macro-box"><div class="macro-val">7j</div><div class="macro-lbl">Planifié</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROJET 2 — CYCLE -->
+  <div class="project reverse" data-obs>
+    <div class="visual">
+      <div class="card-dark">
+        <div class="card-row-dark">
+          <div class="card-title">Suivi Cycle · Bien-être</div>
+          <div class="pill-dark">Phase lutéale</div>
+        </div>
+        <div class="wheel-wrap">
+          <div class="wheel">
+            <div class="wheel-inner">
+              <div class="w-num">18</div>
+              <div class="w-lbl">Jour</div>
+            </div>
+          </div>
+        </div>
+        <div class="legend">
+          <div class="leg-item"><div class="leg-dot" style="background:#E8A598"></div>Menstruelle</div>
+          <div class="leg-item"><div class="leg-dot" style="background:#A8C5A0"></div>Folliculaire</div>
+          <div class="leg-item"><div class="leg-dot" style="background:#C4943A"></div>Ovulatoire</div>
+          <div class="leg-item"><div class="leg-dot" style="background:#8B9DC3"></div>Lutéale</div>
+        </div>
+        <div class="log-row"><span class="log-icon">🌿</span><span class="log-lbl">Remèdes floraux</span><span class="log-val">Elm + Walnut</span></div>
+        <div class="log-row"><span class="log-icon">⚡</span><span class="log-lbl">Énergie</span><span class="log-val">7 / 10</span></div>
+        <div class="log-row"><span class="log-icon">🏋️</span><span class="log-lbl">Entraînement</span><span class="log-val">Modéré</span></div>
+        <div class="log-row"><span class="log-icon">🌙</span><span class="log-lbl">Sommeil</span><span class="log-val">Bon</span></div>
+      </div>
+    </div>
+    <div class="info">
+      <div class="proj-num">Projet 02</div>
+      <h2>Application de Suivi Hormonal · Cycle & Bien-être</h2>
+      <div class="proj-tagline">Santé féminine · MTC · Fleurs de Bach</div>
+      <p class="proj-desc">Outil de tracking du cycle menstruel intégrant les approches holistiques — Médecine Traditionnelle Chinoise, remèdes floraux, nutrition adaptée à chaque phase. Conçu pour partager des données précises avec des praticiens à distance. Développé sans une seule ligne de code.</p>
+      <div class="tags">
+        <span class="tag t">No-code · HTML</span>
+        <span class="tag s">Santé holistique</span>
+        <span class="tag g">MTC · Bach</span>
+        <span class="tag">Données praticien</span>
+      </div>
+      <div class="method-box">
+        <div class="method-title">Méthodologie IA</div>
+        <ul>
+          <li>Définition des besoins : phases, symptômes, interventions à logger</li>
+          <li>Architecture de l'interface générée via prompt structuré</li>
+          <li>Intégration des protocoles MTC et fleurs de Bach dans l'UX</li>
+          <li>Résultat : app fonctionnelle, partageable, sans développeur</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROJET 3 — CARTE -->
+  <div class="project" data-obs>
+    <div class="info">
+      <div class="proj-num">Projet 03</div>
+      <h2>Cartographie IA · Opportunités de Relocation</h2>
+      <div class="proj-tagline">Analyse stratégique · Emploi · Immobilier</div>
+      <p class="proj-desc">Analyse multicritère d'un quartier cible pour une reconversion professionnelle et résidentielle. L'IA a croisé données immobilières, offres d'emploi, accessibilité et adéquation de profil pour produire 5 scénarios avec score de fit — présentés sur carte interactive.</p>
+      <div class="tags">
+        <span class="tag t">Analyse multicritère</span>
+        <span class="tag s">Décision stratégique</span>
+        <span class="tag g">Carte interactive</span>
+        <span class="tag">Recherche emploi</span>
+      </div>
+      <div class="method-box">
+        <div class="method-title">Méthodologie IA</div>
+        <ul>
+          <li>Recherche web augmentée : loyers, offres, attractivité quartier</li>
+          <li>Croisement avec profil professionnel (langues, secteurs, mobilité)</li>
+          <li>Génération de 5 scénarios distincts avec scoring de fit personnalisé</li>
+          <li>Présentation sur carte interactive HTML — zéro outil externe</li>
+        </ul>
+      </div>
+    </div>
+    <div class="visual">
+      <div class="card-white">
+        <div class="map-topbar">
+          <div class="map-title">Quartier Belle-Rive · Analyse IA</div>
+          <div class="map-chip">Conseillère multilingue</div>
+        </div>
+        <div class="map-area">
+          <div class="st h1"></div><div class="st h2"></div><div class="st h3"></div>
+          <div class="st v1"></div><div class="st v2"></div>
+          <div class="pin a" data-n="1"></div>
+          <div class="pin b" data-n="2"></div>
+          <div class="pin c" data-n="3"></div>
+          <div class="pin d" data-n="4"></div>
+          <div class="pin e" data-n="5"></div>
+        </div>
+        <div class="sc-row">
+          <div class="sc-dot" style="background:var(--terracotta)"></div>
+          <div class="sc-name">Boutique décoration · CDI</div>
+          <div class="bar-wrap"><div class="bar" style="width:88%;background:var(--terracotta)"></div></div>
+          <div class="sc-pct">88%</div>
+        </div>
+        <div class="sc-row">
+          <div class="sc-dot" style="background:var(--sage)"></div>
+          <div class="sc-name">Accueil hôtelier 4★</div>
+          <div class="bar-wrap"><div class="bar" style="width:82%;background:var(--sage)"></div></div>
+          <div class="sc-pct">82%</div>
+        </div>
+        <div class="sc-row">
+          <div class="sc-dot" style="background:var(--gold)"></div>
+          <div class="sc-name">Institut bien-être · Conseil</div>
+          <div class="bar-wrap"><div class="bar" style="width:79%;background:var(--gold)"></div></div>
+          <div class="sc-pct">79%</div>
+        </div>
+        <div class="sc-row">
+          <div class="sc-dot" style="background:#8B9DC3"></div>
+          <div class="sc-name">Communication digitale · PME</div>
+          <div class="bar-wrap"><div class="bar" style="width:74%;background:#8B9DC3"></div></div>
+          <div class="sc-pct">74%</div>
+        </div>
+        <div class="sc-row">
+          <div class="sc-dot" style="background:#C48FA0"></div>
+          <div class="sc-name">Assistante IA · Direction</div>
+          <div class="bar-wrap"><div class="bar" style="width:70%;background:#C48FA0"></div></div>
+          <div class="sc-pct">70%</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- METHODOLOGY -->
+<div class="methodology">
+  <p class="meth-intro">Une approche que <em>90% des professionnels</em> n'utilisent pas encore.</p>
+  <div class="meth-grid">
+    <div class="meth-card">
+      <div class="meth-icon">🎯</div>
+      <h3>Contextualisation profonde</h3>
+      <p>Chaque projet commence par une définition précise du besoin, du profil et des contraintes — ce qui permet à l'IA de produire des résultats immédiatement utilisables, jamais génériques.</p>
+    </div>
+    <div class="meth-card">
+      <div class="meth-icon">🔄</div>
+      <h3>Itération intelligente</h3>
+      <p>Les outils sont affinés en plusieurs cycles, avec validation humaine à chaque étape. Le résultat final est toujours adapté — jamais un premier jet.</p>
+    </div>
+    <div class="meth-card">
+      <div class="meth-icon">🌍</div>
+      <h3>Multilinguisme amplifié</h3>
+      <p>Français, anglais, portugais, espagnol — 4 langues combinées à l'IA pour une communication internationale à vitesse et qualité inégalées.</p>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="foot-sig">Tati Nova — IA Appliquée</div>
+  <div class="foot-links">
+    <a href="index.html">Portfolio déco</a>
+    <a href="mailto:contact@tatinova.com">Contact</a>
+    <a href="https://tatinova.github.io/Portfolio" target="_blank">tatinova.github.io</a>
+  </div>
+</footer>
+
+<script>
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('visible'); obs.unobserve(e.target); }});
+}, {threshold: 0.12});
+document.querySelectorAll('[data-obs]').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
